@@ -2,6 +2,8 @@
 name: CommitCity
 
 on:
+  schedule:
+    - cron: '13 19 * * *'
   workflow_dispatch:
     inputs:
       demo:
@@ -19,4 +21,4 @@ jobs:
       theme: auto
       days: 30
       animation: true
-      demo: ${{ inputs.demo }}
+      demo: ${{ inputs.demo || false }} # scheduled runs have no inputs
