@@ -1,0 +1,22 @@
+# Copy of the README workflow for testing an unreleased version from a separate repository.
+name: CommitCity
+
+on:
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: Use synthetic data
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    uses: rohanxgiri/commitcity/.github/workflows/generate.yml@main
+    with:
+      theme: auto
+      days: 30
+      animation: true
+      demo: ${{ inputs.demo }}
