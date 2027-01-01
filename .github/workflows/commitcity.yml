@@ -3,7 +3,7 @@ name: CommitCity
 
 on:
   schedule:
-    - cron: '13 19 * * *'
+    - cron: '13 * * * *' # hourly while testing the schedule
   workflow_dispatch:
     inputs:
       demo:
@@ -16,9 +16,10 @@ permissions:
 
 jobs:
   generate:
-    uses: rohanxgiri/commitcity/.github/workflows/generate.yml@a754b6c797251adf2a19d3e154a20a12af8dbcb5 # v1.0.0-rc.1
+    uses: rohanxgiri/commitcity/.github/workflows/generate.yml@e862f39962dbab7bf98e7533bc5e707c0f9b631e # 1.0.0 candidate
     with:
       theme: auto
       days: 30
+      timezone: Asia/Kolkata
       animation: true
       demo: ${{ inputs.demo || false }} # scheduled runs have no inputs
